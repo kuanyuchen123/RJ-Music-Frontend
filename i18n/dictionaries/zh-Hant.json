@@ -1,0 +1,73 @@
+{
+  "site": {
+    "description": "瀏覽 RJ 的專輯、試聽歌曲，並認識每張專輯的角色。"
+  },
+  "nav": {
+    "label": "主選單",
+    "music": "音樂",
+    "characters": "角色",
+    "about": "關於",
+    "menu": "選單",
+    "openMenu": "開啟選單",
+    "toggleTheme": "切換深色與淺色模式"
+  },
+  "common": {
+    "close": "關閉",
+    "streamAlbum": "收聽專輯",
+    "viewAlbum": "查看專輯"
+  },
+  "music": {
+    "albums": "專輯",
+    "browseAlbums": "瀏覽專輯",
+    "selectedAlbum": "目前選擇的專輯",
+    "summary": "{genre}・{count} 首歌曲",
+    "songCount": "{count} 首歌曲",
+    "preview": "試聽",
+    "watchMv": "觀看 MV",
+    "character": "角色",
+    "showSongs": "顯示《{title}》的歌曲",
+    "goToAlbum": "前往《{title}》",
+    "showCover": "顯示封面",
+    "mvPlaceholder": "MV 將顯示於此",
+    "mvNote": "此處預留給這張專輯的 YouTube 影片。"
+  },
+  "player": {
+    "label": "音樂播放器",
+    "position": "試聽進度",
+    "positionValue": "{time}，共 {total}",
+    "previous": "上一首",
+    "play": "播放試聽",
+    "pause": "暫停試聽",
+    "next": "下一首",
+    "volume": "音量"
+  },
+  "characters": {
+    "title": "角色",
+    "description": "認識 RJ 專輯中的角色。",
+    "intro": "每張專輯都有專屬角色。選擇一位，走進角色的世界。",
+    "nameSoon": "名字即將公開",
+    "namePlaceholder": "角色名字",
+    "portraitAlt": "《{title}》的角色",
+    "story": "故事",
+    "storyPlaceholder": "角色的身分與來歷。",
+    "world": "世界",
+    "worldPlaceholder": "專輯的場景、時代與氛圍。",
+    "song": "代表歌曲",
+    "songPlaceholder": "最能代表這個角色的一首歌。",
+    "placeholder": "以上為預留文字。"
+  },
+  "about": {
+    "title": "關於",
+    "heading": "關於 RJ",
+    "description": "認識 RJ 與其音樂。",
+    "intro": "RJ 的音樂以美麗女性為靈感，每張專輯都圍繞一位新角色展開。至今已推出 {albums} 張專輯、{songs} 首歌曲，曲風涵蓋太空搖滾、凱爾特抒情、Deep House 與 R&B。",
+    "story": "RJ 的故事",
+    "storyPlaceholder": "預留內容：RJ 的背景，以及開始創作音樂的原因。",
+    "process": "音樂創作過程",
+    "processPlaceholder": "預留內容：RJ 如何創作與製作音樂，以及如何運用 AI。",
+    "contact": "聯絡方式",
+    "contactPlaceholder": "預留內容：電子郵件與社群連結。",
+    "listen": "在 YouTube Music 收聽",
+    "meetCharacters": "認識角色"
+  }
+}
