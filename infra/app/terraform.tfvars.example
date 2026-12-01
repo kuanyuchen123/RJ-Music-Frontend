@@ -1,0 +1,7 @@
+# Copy this to terraform.tfvars and fill it in. Git ignores that file.
+account_id     = "123456789012"
+domain_name    = "example.com"
+hosted_zone_id = "Z0123456789EXAMPLE"
+alert_email    = "you@example.com"
+web_image_uri  = "123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/rj-music-web:first"
+api_image_uri  = "123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/rj-music-api:first"

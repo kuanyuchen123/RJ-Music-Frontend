@@ -1,0 +1,648 @@
+{
+  "firstAlbum": "starstream-queens-2",
+  "albums": [
+    {
+      "title": "Let the Arena Roar",
+      "slug": "let-the-arena-roar",
+      "releaseType": "single",
+      "genre": {
+        "en": "Epic Orchestral Rock",
+        "zh-Hant": "史詩管弦搖滾"
+      },
+      "cover": "/covers/let-the-arena-roar.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_kNkaEN64gLpjbnnmVUprpishpd9DyVJ6U",
+      "tracks": [
+        {
+          "id": "ZGynHCWFf4E",
+          "title": "Let the Arena Roar"
+        }
+      ]
+    },
+    {
+      "title": "Where the Tides Remember",
+      "slug": "where-the-tides-remember",
+      "releaseType": "single",
+      "cover": "/covers/where-the-tides-remember.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_nq_mRJPSpe2GGyte5xAaLmD5KMsQuyNrw",
+      "tracks": [
+        {
+          "id": "EhnBnCGCEig",
+          "title": "Where the Tides Remember"
+        }
+      ]
+    },
+    {
+      "title": "Home Is Not Behind Me",
+      "slug": "home-is-not-behind-me",
+      "releaseType": "single",
+      "cover": "/covers/home-is-not-behind-me.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_njaUWQV2XURrAWxL2XIWIt65ZPgk7pSI0",
+      "tracks": [
+        {
+          "id": "2TT3io03dr0",
+          "title": "Home Is Not Behind Me"
+        }
+      ]
+    },
+    {
+      "title": "Beyond the Stars – Endless Love",
+      "slug": "beyond-the-stars-endless-love",
+      "releaseType": "album",
+      "genre": {
+        "en": "Orchestral Romantic Space Pop",
+        "zh-Hant": "管弦浪漫太空流行"
+      },
+      "cover": "/covers/beyond-the-stars-endless-love.jpg",
+      "portrait": "/portraits/beyond-the-stars-endless-love.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_kzxEKFPQ0-TaP01tPGFbnqSqccMzaPbFY",
+      "tracks": [
+        {
+          "id": "140x53dsHdc",
+          "title": "A Signal in the Starlight"
+        },
+        {
+          "id": "05tvdlXDywc",
+          "title": "Constellations in Your Eyes"
+        },
+        {
+          "id": "QB8sggz9h3E",
+          "title": "One Sky, Two Heartbeats"
+        },
+        {
+          "id": "444VuRFTBqM",
+          "title": "When I Left the Earth"
+        },
+        {
+          "id": "EAlRqGdkWpI",
+          "title": "Your Voice Across the Void"
+        },
+        {
+          "id": "Jjh3wa6oQok",
+          "title": "I Carry Your Horizon"
+        },
+        {
+          "id": "2gu10N802YA",
+          "title": "Through the Silence of Stars"
+        },
+        {
+          "id": "GaU1idTtrBc",
+          "title": "No Distance Can Undo Us"
+        },
+        {
+          "id": "4kubvKA-DzA",
+          "title": "A Light That Never Fades"
+        },
+        {
+          "id": "tCwITEHBoSU",
+          "title": "Until Our Orbits Meet"
+        },
+        {
+          "id": "ltLNZZwjWck",
+          "title": "Endless Love"
+        },
+        {
+          "id": "BBJcDFRRRXY",
+          "title": "Where the Stars Become Home"
+        }
+      ]
+    },
+    {
+      "title": "Eternal Love – Beyond Time and Fate",
+      "slug": "eternal-love-beyond-time-and-fate",
+      "releaseType": "album",
+      "genre": {
+        "en": "Celtic Fantasy Ballad",
+        "zh-Hant": "凱爾特奇幻抒情"
+      },
+      "cover": "/covers/eternal-love-beyond-time-and-fate.jpg",
+      "portrait": "/portraits/eternal-love-beyond-time-and-fate.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_mgUpDz466uxlwHoX_z_-2qx6BotN_RM68",
+      "tracks": [
+        {
+          "id": "Wwuc8ay3f-c",
+          "title": "Where Our Souls First Met"
+        },
+        {
+          "id": "pLYGbbP3E6I",
+          "title": "A Thousand Stars Remember"
+        },
+        {
+          "id": "wcKRxPfbDkY",
+          "title": "The Promise Beneath the Moon"
+        },
+        {
+          "id": "aMi062YR0E0",
+          "title": "The Day the Seasons Stood Still"
+        },
+        {
+          "id": "you7CVIgGGQ",
+          "title": "Across the Silent Years"
+        },
+        {
+          "id": "VlEffue4Ae8",
+          "title": "I Still Hear Your Name"
+        },
+        {
+          "id": "l6c0tSXO2rs",
+          "title": "If Time Could Break Apart"
+        },
+        {
+          "id": "nsENRxvz87E",
+          "title": "Through a Thousand Lifetimes"
+        },
+        {
+          "id": "O1wnqWYpYS8",
+          "title": "No Fate Can Take You From Me"
+        },
+        {
+          "id": "l015wFiAeUM",
+          "title": "When Our Stars Align Again"
+        },
+        {
+          "id": "kinXcAhVH50",
+          "title": "You Are My Forever Home"
+        },
+        {
+          "id": "HZXqSahSYS8",
+          "title": "Love Beyond the Last Sunrise"
+        }
+      ]
+    },
+    {
+      "title": "The Summer I Chose the Sky",
+      "slug": "the-summer-i-chose-the-sky",
+      "releaseType": "album",
+      "genre": {
+        "en": "Pop & R&B Ballads",
+        "zh-Hant": "流行與 R&B 抒情"
+      },
+      "cover": "/covers/the-summer-i-chose-the-sky.jpg",
+      "portrait": "/portraits/the-summer-i-chose-the-sky.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_m-BlocADWzpiEyQO01aVH3Qg_a9YlTsDw",
+      "tracks": [
+        {
+          "id": "QgUSEoLM5Ko",
+          "title": "Longer Days Ahead"
+        },
+        {
+          "id": "5nl74WeoEWo",
+          "title": "Glass Towers in July"
+        },
+        {
+          "id": "FUUr_HavyvU",
+          "title": "Salt on Your Shoulder"
+        },
+        {
+          "id": "rd7RCcdpxos",
+          "title": "The Day We Missed the Ferry"
+        },
+        {
+          "id": "hejxyg0HwTw",
+          "title": "My Father's Old Camera"
+        },
+        {
+          "id": "3XBRewRmHfM",
+          "title": "Passport Full of Sunlight"
+        },
+        {
+          "id": "9qh8F-wC8C4",
+          "title": "The Room Where I Said Yes"
+        },
+        {
+          "id": "GH9UzqOWKM8",
+          "title": "Call Me After Midnight"
+        },
+        {
+          "id": "-T7spuMIkzc",
+          "title": "Too Bright to Sleep"
+        },
+        {
+          "id": "Guacw5oButA",
+          "title": "Fireworks Don't Stay"
+        },
+        {
+          "id": "NT1ORjW8bdw",
+          "title": "Learning My Own Temperature"
+        },
+        {
+          "id": "QHmYJkGMR4k",
+          "title": "The Summer I Chose the Sky"
+        }
+      ]
+    },
+    {
+      "title": "When Spring Learns My Name",
+      "slug": "when-spring-learns-my-name",
+      "releaseType": "album",
+      "genre": {
+        "en": "Pop & R&B Ballads",
+        "zh-Hant": "流行與 R&B 抒情"
+      },
+      "cover": "/covers/when-spring-learns-my-name.jpg",
+      "portrait": "/portraits/when-spring-learns-my-name.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_nkP3KJQa_kv1Enosep5vQcTkwLeYNM1ts",
+      "tracks": [
+        {
+          "id": "MMPOWVDRyj4",
+          "title": "First Light Through the Rain"
+        },
+        {
+          "id": "V7n8F4dnTGo",
+          "title": "Blooming on a Monday"
+        },
+        {
+          "id": "PhP4Se0Hem0",
+          "title": "Cherry Wind Between Us"
+        },
+        {
+          "id": "h87XVYxrrdw",
+          "title": "Windows Open Again"
+        },
+        {
+          "id": "FIc-MhCPj2Y",
+          "title": "Train to the Green Coast"
+        },
+        {
+          "id": "kxCoFmM17LQ",
+          "title": "My Mother in the Morning Light"
+        },
+        {
+          "id": "ncmkedf24A8",
+          "title": "We Laughed in April Rain"
+        },
+        {
+          "id": "tcIEueBsoyA",
+          "title": "Overtime with Flowers"
+        },
+        {
+          "id": "c_zWKL1dLjc",
+          "title": "Postcards to My Future"
+        },
+        {
+          "id": "FJboP6DY6UE",
+          "title": "Almost Said Forever"
+        },
+        {
+          "id": "XqkdOLMrasE",
+          "title": "Room for a Bigger Sky"
+        },
+        {
+          "id": "SVtFXAm93IY",
+          "title": "When Spring Learns My Name"
+        }
+      ]
+    },
+    {
+      "title": "Starstream Queens 2",
+      "slug": "starstream-queens-2",
+      "releaseType": "album",
+      "genre": {
+        "en": "High Energy Space Rock",
+        "zh-Hant": "高能量太空搖滾"
+      },
+      "cover": "/covers/starstream-queens-2.jpg",
+      "portrait": "/portraits/starstream-queens-2.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_k5dmS1SdxNSqMqa2r9_DsAfJKJ-mAecwU",
+      "tracks": [
+        {
+          "id": "MRiTQlE6-BA",
+          "title": "Across the Neon Eventide"
+        },
+        {
+          "id": "BwDcEENqGuM",
+          "title": "Hypernova Heartbeat"
+        },
+        {
+          "id": "gvmvE1cYOdg",
+          "title": "Into the Blue Singularity"
+        },
+        {
+          "id": "HlD4GxPCfQc",
+          "title": "Crystal Moon Velocity"
+        },
+        {
+          "id": "2LNXi2EdVQ0",
+          "title": "Silver Comet Run"
+        },
+        {
+          "id": "vMT3C6B9NKc",
+          "title": "Lights Beyond Orion"
+        },
+        {
+          "id": "ONZCxx9x8q4",
+          "title": "Gravity Garden"
+        },
+        {
+          "id": "DEpGA_tNQVA",
+          "title": "Thunder in the Voidline"
+        },
+        {
+          "id": "eMorY2Eokjg",
+          "title": "Celestial Fire Escape"
+        },
+        {
+          "id": "ppQlrxx7bWs",
+          "title": "Starlit Engine Prayer"
+        },
+        {
+          "id": "bndxAACnRd0",
+          "title": "Aurora Crown Rising"
+        },
+        {
+          "id": "RlTrKs8mCXA",
+          "title": "Last Sunrise Beyond Earth"
+        }
+      ]
+    },
+    {
+      "title": "Nightlife Love Songs",
+      "slug": "nightlife-love-songs",
+      "releaseType": "album",
+      "genre": {
+        "en": "Sensual Deep House",
+        "zh-Hant": "性感 Deep House"
+      },
+      "cover": "/covers/nightlife-love-songs.jpg",
+      "portrait": "/portraits/nightlife-love-songs.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_k5MEnT_5Y1BoIE5yfUZ9cxGI5sdw_eIDU",
+      "tracks": [
+        {
+          "id": "8SbH8J7fiJs",
+          "title": "Last Drink Before You"
+        },
+        {
+          "id": "StayCyl9g04",
+          "title": "Neon Table for Two"
+        },
+        {
+          "id": "ZQSrDsQJ9Do",
+          "title": "Dance Floor Confession"
+        },
+        {
+          "id": "iAz-aUGHquo",
+          "title": "Your Jacket After Midnight"
+        },
+        {
+          "id": "YDmEsks-QJs",
+          "title": "Kiss Me by the Taxi Line"
+        },
+        {
+          "id": "QqGjRWHqlGY",
+          "title": "Velvet Rope Hearts"
+        },
+        {
+          "id": "QDl8rdm0LQU",
+          "title": "Purple Hour Afterparty"
+        },
+        {
+          "id": "JrW9fhcGlAo",
+          "title": "Bartender Knows Your Name"
+        },
+        {
+          "id": "GG9QE9GUZzE",
+          "title": "Meet Me Under the Exit Sign"
+        },
+        {
+          "id": "oVUdhjuia-8",
+          "title": "Champagne in Your Smile"
+        },
+        {
+          "id": "KZpu8kTO5jU",
+          "title": "Slow Dance in a Loud Room"
+        },
+        {
+          "id": "LeAvLeiDLCA",
+          "title": "Take Me Home Through Neon"
+        }
+      ]
+    },
+    {
+      "title": "Urban Queens",
+      "slug": "urban-queens",
+      "releaseType": "album",
+      "genre": {
+        "en": "Hip-Hop & R&B",
+        "zh-Hant": "嘻哈與 R&B"
+      },
+      "cover": "/covers/urban-queens.jpg",
+      "portrait": "/portraits/urban-queens.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_kkxnjWVS0beZ06GNHtFb7V1LZB7ZBgqxA",
+      "tracks": [
+        {
+          "id": "ikDKMiV2FOI",
+          "title": "She Owns the Skyline"
+        },
+        {
+          "id": "w9ehuPa4PBc",
+          "title": "White Coat Dreams"
+        },
+        {
+          "id": "j9FQ3y5nb5s",
+          "title": "Court of My Own"
+        },
+        {
+          "id": "-l2ZqnA9vHA",
+          "title": "Beyond the Numbers"
+        },
+        {
+          "id": "NapOQ7Y0jDk",
+          "title": "Midnight Newsroom"
+        },
+        {
+          "id": "-HOF7j_sIfk",
+          "title": "Code Like a Queen"
+        },
+        {
+          "id": "vDGWPwTPwCw",
+          "title": "Blueprint Heart"
+        },
+        {
+          "id": "kbE1Yih1eC8",
+          "title": "Higher Than Gravity"
+        },
+        {
+          "id": "RP0cJzJaVT8",
+          "title": "Signature in Silk"
+        },
+        {
+          "id": "VuIdiWfyPkA",
+          "title": "Blue Lights Never Sleep"
+        },
+        {
+          "id": "b-vTzxIdP_M",
+          "title": "Every Frame Remembers"
+        },
+        {
+          "id": "gAE50tgtSkg",
+          "title": "When My Voice Finds the Sky"
+        }
+      ]
+    },
+    {
+      "title": "Starstream Queens",
+      "slug": "starstream-queens",
+      "releaseType": "album",
+      "genre": {
+        "en": "High Energy Space Rock",
+        "zh-Hant": "高能量太空搖滾"
+      },
+      "cover": "/covers/starstream-queens.jpg",
+      "portrait": "/portraits/starstream-queens.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_kH7WbCa7f9_4y5nQ8FP7yKGG3ZNaioLTI",
+      "tracks": [
+        {
+          "id": "tScH9sJccDI",
+          "title": "Through the Starstream Gate"
+        },
+        {
+          "id": "0ViEHZ2d0y4",
+          "title": "Through the Silver Starstream"
+        },
+        {
+          "id": "2m7dB5-oaM8",
+          "title": "Blue Fire Horizon"
+        },
+        {
+          "id": "h9FfyYRcFYs",
+          "title": "Wings of the Starline"
+        },
+        {
+          "id": "3MIP9N-E_Bs",
+          "title": "Neon Orbit Run"
+        },
+        {
+          "id": "KjcVfJG8V8k",
+          "title": "Beyond the Gravity Flame"
+        },
+        {
+          "id": "r9r8Pc6jCG4",
+          "title": "Ride the Cosmic Gate"
+        },
+        {
+          "id": "1-pDSKBfZ6U",
+          "title": "Aurora in the Void"
+        },
+        {
+          "id": "JrogcJAcKkk",
+          "title": "Echoes of the Hyperlight"
+        },
+        {
+          "id": "82kNuO9wBtY",
+          "title": "Silver Waves Ahead"
+        },
+        {
+          "id": "cviotjgNye4",
+          "title": "Break the Final Nebula"
+        },
+        {
+          "id": "g-7Diu_X3Xs",
+          "title": "Queen of the Open Cosmos"
+        },
+        {
+          "id": "1d1baW8mIII",
+          "title": "Home Beyond the Starlanes"
+        }
+      ]
+    },
+    {
+      "title": "Modern Realistic Love Stories",
+      "slug": "modern-realistic-love-stories",
+      "releaseType": "album",
+      "genre": {
+        "en": "Sensual Deep House",
+        "zh-Hant": "性感 Deep House"
+      },
+      "cover": "/covers/modern-realistic-love-stories.jpg",
+      "portrait": "/portraits/modern-realistic-love-stories.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_k_r1J6YjGuAkociGLlusnVeccgZgnnYzU",
+      "tracks": [
+        {
+          "id": "bSBWpHanekY",
+          "title": "Seen at 2AM"
+        },
+        {
+          "id": "V8eIrMJNS-I",
+          "title": "Coffee Before Goodbye"
+        },
+        {
+          "id": "DFdj4CrX89Y",
+          "title": "Your Hoodie in My Room"
+        },
+        {
+          "id": "A4C3Mh5WxN0",
+          "title": "Rain on the Uber Window"
+        },
+        {
+          "id": "TA9rKEAyhkY",
+          "title": "We Never Posted Us"
+        },
+        {
+          "id": "5nSGuH52VYk",
+          "title": "Backseat of a Blue Sedan"
+        },
+        {
+          "id": "qG8Pvv33ZvI",
+          "title": "Typing... Then Nothing"
+        },
+        {
+          "id": "YhOeujuIy60",
+          "title": "Sunday at Your Place"
+        },
+        {
+          "id": "ExDSkv1PbAo",
+          "title": "Ghosting on Main Street"
+        },
+        {
+          "id": "D1V8ZgzKa5M",
+          "title": "You Called Me on Red Lights"
+        },
+        {
+          "id": "a5scMM6_pYo",
+          "title": "Half My Closet at Your Apartment"
+        },
+        {
+          "id": "o0c9VQiuPFE",
+          "title": "Still Learning Your Silence"
+        }
+      ]
+    },
+    {
+      "title": "No Gravity Love",
+      "slug": "no-gravity-love",
+      "releaseType": "album",
+      "cover": "/covers/no-gravity-love.jpg",
+      "portrait": "/portraits/no-gravity-love.jpg",
+      "youtubeMusicUrl": "https://music.youtube.com/playlist?list=OLAK5uy_nCL53bqnZVqpvSoDeKLFiG5lZwLyz785Q",
+      "tracks": [
+        {
+          "id": "yxvpmI_CV7w",
+          "title": "No Gravity Love"
+        },
+        {
+          "id": "tA2kWXqLQXQ",
+          "title": "August Lights"
+        },
+        {
+          "id": "qkGL-olwUBk",
+          "title": "My Cosmos"
+        },
+        {
+          "id": "eNYcSXd0H-k",
+          "title": "Real Love"
+        },
+        {
+          "id": "dkCl6UAqcKc",
+          "title": "Choose Love"
+        },
+        {
+          "id": "_GIF87t3rcE",
+          "title": "Brother"
+        },
+        {
+          "id": "U2g3_W8X4gw",
+          "title": "He wants it now"
+        }
+      ]
+    }
+  ]
+}

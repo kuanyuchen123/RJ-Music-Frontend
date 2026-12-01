@@ -1,0 +1,92 @@
+{
+  "site": {
+    "description": "Browse RJ's albums, preview the songs and meet the characters."
+  },
+  "nav": {
+    "label": "Main",
+    "music": "Music",
+    "characters": "Characters",
+    "about": "About",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "toggleTheme": "Switch between dark and light mode"
+  },
+  "common": {
+    "close": "Close",
+    "listen": "Listen",
+    "streamAlbum": "Stream album",
+    "viewAlbum": "View album"
+  },
+  "catalog": {
+    "loading": "Loading music",
+    "unavailableTitle": "Albums aren't available right now",
+    "unavailableText": "We couldn't load the albums. Please try again in a moment.",
+    "emptyTitle": "No albums yet",
+    "emptyText": "Check back soon for new music.",
+    "retry": "Try again"
+  },
+  "music": {
+    "albums": "Albums",
+    "singles": "Singles",
+    "releaseType": "Type of release",
+    "browseSingles": "Browse singles",
+    "single": "Single",
+    "singleSummary": "{genre}, single",
+    "playSong": "Play a preview of {title}",
+    "browseAlbums": "Browse albums",
+    "selectedAlbum": "Selected album",
+    "summary": "{genre}, {count} songs",
+    "songCount": "{count} songs",
+    "preview": "Preview",
+    "watchMv": "Watch MV",
+    "character": "Character",
+    "showSongs": "Show songs on {title}",
+    "goToAlbum": "Go to {title}",
+    "showCover": "Show cover",
+    "mv": "Music video",
+    "mvTitle": "Music video for {title}",
+    "mvLoading": "Loading the music video",
+    "openOnYouTube": "Open on YouTube"
+  },
+  "player": {
+    "label": "Music player",
+    "position": "Preview position",
+    "positionValue": "{time} of {total}",
+    "previous": "Previous song",
+    "play": "Play preview",
+    "pause": "Pause preview",
+    "loading": "Loading preview",
+    "failed": "This preview couldn't be played",
+    "next": "Next song",
+    "volume": "Volume"
+  },
+  "characters": {
+    "title": "Characters",
+    "description": "Meet the characters behind RJ's albums.",
+    "intro": "Every album has its own character. Choose one to step into their world.",
+    "nameSoon": "Name coming soon",
+    "namePlaceholder": "Character name",
+    "portraitAlt": "Character from {title}",
+    "story": "Story",
+    "storyPlaceholder": "Who they are and where they come from.",
+    "world": "World",
+    "worldPlaceholder": "The place, time and mood of the album.",
+    "song": "Song",
+    "songPlaceholder": "The one song that introduces them best.",
+    "placeholder": "Placeholder text."
+  },
+  "about": {
+    "title": "About",
+    "heading": "About RJ",
+    "description": "About RJ and the music.",
+    "intro": "RJ makes music inspired by beautiful women, with a new character at the heart of each album. So far, that's {albums} albums and {songs} songs, from space rock and Celtic ballads to deep house and R&B.",
+    "story": "RJ's story",
+    "storyPlaceholder": "Placeholder: Where RJ comes from and why they started making music.",
+    "process": "How the music is made",
+    "processPlaceholder": "Placeholder: How RJ writes and produces, and where AI fits in.",
+    "contact": "Contact",
+    "contactPlaceholder": "Placeholder: An email address and social links.",
+    "listen": "Listen on YouTube Music",
+    "meetCharacters": "Meet the characters"
+  }
+}

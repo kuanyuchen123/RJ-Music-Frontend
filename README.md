@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RJ Music
 
-## Getting Started
+RJ's music website, in English and Traditional Chinese, with an admin page for
+managing releases.
 
-First, run the development server:
+## Run it on your computer
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+You need Node 22.13 or newer. Run everything from this folder:
+
+```
+npm install
+npm run api:seed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run api:seed` adds demo releases, but only if the database is empty. Then
+start these in **two separate terminals**:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm run api
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Page | Address |
+| --- | --- |
+| Website | http://localhost:3000 |
+| Admin page | http://localhost:3000/admin |
+| Swagger | http://localhost:4000/docs |
 
-## Learn More
+**The admin page and API don't have a login yet, so they only work on this
+computer. Don't put them online.** The admin page is turned off outside
+`npm run dev`.
 
-To learn more about Next.js, take a look at the following resources:
+`npm run dev` can't be opened from other devices. To try the website on your
+phone, keep `npm run api` running, stop `npm run dev`, then run `npm run build`
+and `npm start`. On your phone, open port 3000 at your computer's network
+address. The admin page stays off.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Folders
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Folder | What's in it |
+| --- | --- |
+| [`frontend/`](frontend) | The Next.js website and admin page |
+| [`backend/`](backend/README.md) | The API, local database and uploads |
+| [`shared/`](shared/src) | Album fields and rules used by both. Must be safe for the browser |
+| [`infra/`](infra/README.md) | Draft AWS setup in Terraform |
+| [`docs/`](docs/ci-cd.md) | The CI/CD plan |
 
-## Deploy on Vercel
+## Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the website and admin page |
+| `npm run api` | Starts the API |
+| `npm run api:seed` | Adds demo releases to an empty database |
+| `npm run lint` | Looks for code problems |
+| `npm run typecheck` | Checks types in the website and API |
+| `npm run api:test` | Tests the API with temporary data |
+| `npm run build` | Builds the website |
+| `npm start` | Runs the built website |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add a shadcn component, run the command from `frontend/`. If it asks to
+overwrite a file, say no: some components have been customised.
+
+## Your data
+
+Releases and uploads are saved in `backend/data/`, **which isn't in Git**. Stop
+the API, then copy that whole folder somewhere safe to back it up.
+
+The demo covers and album details came from YouTube's public pages. Replace them
+with your originals before the site goes live, and keep the repository private
+until then.
