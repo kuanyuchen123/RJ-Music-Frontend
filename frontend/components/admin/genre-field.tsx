@@ -8,6 +8,7 @@ import {
   ComboboxContent,
   ComboboxInput,
   ComboboxList,
+  useComboboxAnchor,
 } from "@/components/ui/combobox";
 import { albumsQuery } from "@/lib/admin-queries";
 
@@ -29,6 +30,8 @@ export function GenreField({
   /** Includes the Chinese name if this genre has been used before. */
   onChange: (genreEn: string, genreZh?: string) => void;
 }) {
+  // Without this, the list matches the text area inside the field's border.
+  const anchor = useComboboxAnchor();
   // Suggestions are optional, so a problem loading them isn't shown.
   const { data: albums } = useQuery(albumsQuery);
   const genres = useMemo(() => {
@@ -47,15 +50,17 @@ export function GenreField({
         onChange(genreEn, genres.get(genreEn)?.["zh-Hant"])
       }
     >
-      <ComboboxInput
-        id={id}
-        className="h-11 [&>input]:h-full"
-        maxLength={200}
-        showTrigger={false}
-        aria-invalid={invalid}
-      />
+      <div ref={anchor}>
+        <ComboboxInput
+          id={id}
+          className="h-11 [&>input]:h-full"
+          maxLength={200}
+          showTrigger={false}
+          aria-invalid={invalid}
+        />
+      </div>
       {genres.size > 0 && (
-        <ComboboxContent className="data-empty:hidden">
+        <ComboboxContent anchor={anchor} className="data-empty:hidden">
           <ComboboxList>
             {(genre: string) => (
               <Autocomplete.Item

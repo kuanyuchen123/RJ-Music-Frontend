@@ -71,7 +71,7 @@ export function BinList() {
         key={deleting.visit}
         open={deleting.open}
         title={`Delete ${deleting.item?.draft.title} forever?`}
-        description="This can't be undone. Its details will be deleted, along with any uploaded images and previews that no other release uses."
+        description="This can't be undone. Its details will be deleted, along with any uploaded images and songs that no other release uses."
         action="Delete forever"
         pending={deleteForever.isPending}
         onClose={deleting.close}

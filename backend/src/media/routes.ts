@@ -25,8 +25,8 @@ export function uploadRoutes(media: MediaService) {
 export function mediaRoutes(media: MediaService) {
   return new Hono().get("/media/:folder/:file", async (c) => {
     const { folder, file } = c.req.param();
-    const { type, data } = await media.read(`${folder}/${file}`);
-    const size = data.byteLength;
+    const name = `${folder}/${file}`;
+    const { type, size } = await media.find(name);
     const headers = {
       "content-type": type,
       "accept-ranges": "bytes",
@@ -34,11 +34,17 @@ export function mediaRoutes(media: MediaService) {
       "cache-control": "public, max-age=31536000, immutable",
       "x-content-type-options": "nosniff",
     };
+    // HEAD requests come here too. They don't need the file, so don't open it.
+    const read = (start: number, end: number) =>
+      c.req.method === "HEAD" ? null : media.read(name, start, end);
 
     // Safari only plays audio from servers that can send part of a file.
     const range = /^bytes=(\d*)-(\d*)$/.exec(c.req.header("range") ?? "");
     if (!range || (!range[1] && !range[2]))
-      return c.body(new Uint8Array(data), 200, headers);
+      return c.newResponse(read(0, size - 1), 200, {
+        ...headers,
+        "content-length": String(size),
+      });
 
     const start = range[1]
       ? Number(range[1])
@@ -47,8 +53,9 @@ export function mediaRoutes(media: MediaService) {
       range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
     if (start > end)
       return c.body(null, 416, { "content-range": `bytes */${size}` });
-    return c.body(new Uint8Array(data.subarray(start, end + 1)), 206, {
+    return c.newResponse(read(start, end), 206, {
       ...headers,
+      "content-length": String(end - start + 1),
       "content-range": `bytes ${start}-${end}/${size}`,
     });
   });

@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { UploadIcon } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
-import { PreviewPlayer } from "@/components/admin/preview-player";
+import { SongPlayer } from "@/components/admin/song-player";
 import { Button } from "@/components/ui/button";
 import { FieldDescription, FieldError } from "@/components/ui/field";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 const accept: Record<UploadKind, string> = {
   cover: "image/jpeg,image/png,image/webp",
   portrait: "image/jpeg,image/png,image/webp",
-  preview: "audio/mpeg,.mp3",
+  audio: "audio/mpeg,.mp3",
 };
 
 /** Lets a form count its own uploads with useIsMutating. */
@@ -55,11 +55,11 @@ export function FileField({
 
   return (
     <div className="flex flex-col items-start gap-2">
-      {value && kind === "preview" && (
-        <PreviewPlayer key={value} src={value} label={label} />
+      {value && kind === "audio" && (
+        <SongPlayer key={value} src={value} label={label} />
       )}
-      {kind !== "preview" && uploading && <Skeleton className={imageClass} />}
-      {kind !== "preview" && value && !uploading && (
+      {kind !== "audio" && uploading && <Skeleton className={imageClass} />}
+      {kind !== "audio" && value && !uploading && (
         <Image
           src={value}
           alt={`Current ${label}`}

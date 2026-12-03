@@ -1,8 +1,10 @@
 import {
   albumDraftSchema,
   layoutSchema,
+  maxUploadMegabytes,
   revisionSchema,
   saveDraftSchema,
+  uploadKinds,
 } from "@rj-music/shared";
 import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -12,7 +14,7 @@ import { docs } from "./docs";
 import { AppError } from "./errors";
 import { localOnly } from "./local-only";
 import { mediaRoutes, uploadRoutes } from "./media/routes";
-import { MAX_UPLOAD_BYTES, type MediaService } from "./media/service";
+import type { MediaService } from "./media/service";
 import { parse } from "./validation";
 
 async function readJson(c: Context): Promise<unknown> {
@@ -49,16 +51,23 @@ export function createApp(
       },
     });
   const requestLimit = limit(1);
-  const uploadLimit = limit(MAX_UPLOAD_BYTES / 1024 / 1024);
+  const uploadLimits = new Map(
+    uploadKinds.map((kind) => [
+      `/admin/uploads/${kind}`,
+      limit(maxUploadMegabytes[kind]),
+    ]),
+  );
   app.use((c, next) =>
-    c.req.path.startsWith("/admin/uploads/")
-      ? uploadLimit(c, next)
-      : requestLimit(c, next),
+    (uploadLimits.get(c.req.path) ?? requestLimit)(c, next),
   );
 
   app.onError((error, c) => {
     if (error instanceof AppError) {
       const { code, message, issues } = error;
+      // The rest of the request is never read, so the server soon closes this
+      // connection. Without this, the website's next request could reuse it
+      // and fail.
+      if (error.status === 413) c.header("connection", "close");
       return c.json({ error: { code, message, issues } }, error.status);
     }
     console.error(error);

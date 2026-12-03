@@ -19,10 +19,10 @@ import { format } from "@/i18n/config";
 import { formatTime } from "@/lib/format-time";
 import { firstValue } from "@/lib/slider";
 
-// MP3s are rarely an exact number of seconds. A 30-second clip can be 29.98.
+// MP3s are rarely an exact number of seconds. A 3-minute song can be 179.98.
 const formatLength = (seconds: number) => formatTime(Math.round(seconds));
 
-/** Hidden if no release has a preview. */
+/** Hidden if there are no songs to play. */
 export function PlayerBar() {
   const { dict } = useI18n();
   const text = dict.player;

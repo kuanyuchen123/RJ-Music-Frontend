@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { format } from "@/i18n/config";
 import { useOnPageHide } from "@/hooks/use-on-page-hide";
-import { mainPreview } from "@/lib/previews";
+import { mainSong } from "@/lib/songs";
 import { firstValue } from "@/lib/slider";
 
 export function MusicExperience() {
@@ -35,7 +35,7 @@ export function MusicExperience() {
   const [mvOpen, setMvOpen] = useState(false);
   const [characterOpen, setCharacterOpen] = useState(false);
   const album = albums[active];
-  const preview = mainPreview(album);
+  const song = mainSong(album);
   const hasMv = album.mvUrl !== null && youtubeVideoId(album.mvUrl) !== null;
   const isSingle = view === "singles";
   const overlayOpen = mvOpen || characterOpen;
@@ -153,13 +153,13 @@ export function MusicExperience() {
               <PlayIcon data-icon="inline-start" fill="currentColor" />
               {isSingle ? dict.common.listen : dict.common.streamAlbum}
             </Button>
-            {preview !== null && (
+            {song !== null && (
               <Button
                 variant="outline"
                 size="touch"
-                onClick={() => player.play(active, preview)}
+                onClick={() => player.play(active, song)}
               >
-                {dict.music.preview}
+                {dict.music.playMainSong}
               </Button>
             )}
             {hasMv && (

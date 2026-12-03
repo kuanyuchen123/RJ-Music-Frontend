@@ -522,17 +522,17 @@ function Editor({
       <SongFields
         formId={formId}
         tracks={form.tracks}
-        mainPreviewTrackId={form.mainPreviewTrackId}
+        mainTrackId={form.mainTrackId}
         errorFor={errorFor}
         onChange={(tracks) => update({ tracks })}
-        onPreview={(trackId, preview) =>
+        onAudio={(trackId, audio) =>
           update((current) => ({
             tracks: current.tracks.map((track) =>
-              track.id === trackId ? { ...track, preview } : track,
+              track.id === trackId ? { ...track, audio } : track,
             ),
           }))
         }
-        onMainPreview={(mainPreviewTrackId) => update({ mainPreviewTrackId })}
+        onMainSong={(mainTrackId) => update({ mainTrackId })}
       />
 
       <div className="admin-actions">

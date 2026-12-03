@@ -9,7 +9,7 @@ catches mistakes in the files, but AWS could still refuse something.
 ## How it works
 
 ```
-Visitors ── CloudFront ─┬─ /media/* ────── S3 (checked images and previews)
+Visitors ── CloudFront ─┬─ /media/* ────── S3 (checked images and songs)
                         └─ everything else ─ web Lambda (Next.js)
                                                   │ GET /albums
 You ─── admin page ── Cognito login               ▼
@@ -67,6 +67,10 @@ small amount of S3 storage.
 - **CloudFront is pay-as-you-go.** It includes 1 TB of data transfer and 10
   million requests a month. The $0 flat-rate plan doesn't allow custom caching
   rules, and we couldn't find a way to set it up with Terraform.
+- **Full songs use most of the data transfer.** At about 10 MB for each full play,
+  1 TB is roughly 100,000 plays a month. After that, CloudFront charges for each
+  GB. Lots of plays or downloads could add up, so check the current price before
+  launch.
 - **The budget only sends alerts.** It doesn't stop spending, and cost data can
   be hours old. API limits help, but a flood of visits to the website could
   still cost money. Before launch, consider limiting how many copies of the web

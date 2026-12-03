@@ -1,6 +1,6 @@
 {
   "site": {
-    "description": "瀏覽 RJ 的專輯、試聽歌曲，並認識每張專輯的角色。"
+    "description": "瀏覽 RJ 的專輯、聆聽歌曲，並認識每張專輯的角色。"
   },
   "nav": {
     "label": "主選單",
@@ -32,12 +32,12 @@
     "browseSingles": "瀏覽單曲",
     "single": "單曲",
     "singleSummary": "{genre}・單曲",
-    "playSong": "試聽《{title}》",
+    "playSong": "播放《{title}》",
     "browseAlbums": "瀏覽專輯",
     "selectedAlbum": "目前選擇的專輯",
     "summary": "{genre}・{count} 首歌曲",
     "songCount": "{count} 首歌曲",
-    "preview": "試聽",
+    "playMainSong": "播放歌曲",
     "watchMv": "觀看 MV",
     "character": "角色",
     "showSongs": "顯示《{title}》的歌曲",
@@ -50,13 +50,13 @@
   },
   "player": {
     "label": "音樂播放器",
-    "position": "試聽進度",
+    "position": "播放進度",
     "positionValue": "{time}，共 {total}",
     "previous": "上一首",
-    "play": "播放試聽",
-    "pause": "暫停試聽",
-    "loading": "試聽載入中",
-    "failed": "無法播放這段試聽",
+    "play": "播放",
+    "pause": "暫停",
+    "loading": "歌曲載入中",
+    "failed": "無法播放這首歌曲",
     "next": "下一首",
     "volume": "音量"
   },

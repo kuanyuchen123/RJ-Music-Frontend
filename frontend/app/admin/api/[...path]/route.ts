@@ -1,8 +1,8 @@
 import { canUseAdmin } from "@/lib/admin-access";
 import { apiUrl } from "@/lib/api-url";
 
-// Image uploads can take a few seconds to process.
-const TIMEOUT_MS = 30_000;
+// Includes the time to upload and check a file.
+const TIMEOUT_MS = 60_000;
 
 const fail = (status: number, code: string, message: string) =>
   Response.json({ error: { code, message } }, { status });

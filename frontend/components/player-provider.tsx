@@ -12,22 +12,22 @@ import {
   useState,
 } from "react";
 import {
-  firstPreview,
+  firstSong,
   playableTracks,
   type SongPosition,
-} from "@/lib/previews";
+} from "@/lib/songs";
 
 const START_VOLUME = 80;
 
 type Status = "paused" | "loading" | "playing" | "failed";
 
 type Player = {
-  /** What's ready to play. Null if no release has a preview. */
+  /** What's ready to play. Null if there are no songs to play. */
   song: SongPosition | null;
   status: Status;
   /** Also true while it's loading, so the button can stop it. */
   active: boolean;
-  /** False if the album has no other previews. */
+  /** False if the album has no other songs to play. */
   canSkip: boolean;
   volume: number;
   play: (albumIndex: number, trackIndex: number) => void;
@@ -50,7 +50,7 @@ type Progress = {
 const PlayerContext = createContext<Player | null>(null);
 const ProgressContext = createContext<Progress | null>(null);
 
-/** Plays the preview clips, and keeps playing between pages. */
+/** Plays songs, and keeps playing between pages. */
 export function PlayerProvider({
   albums,
   firstAlbum,
@@ -62,20 +62,20 @@ export function PlayerProvider({
   children: React.ReactNode;
 }) {
   const audio = useRef<HTMLAudioElement>(null);
-  const [first] = useState(() => firstPreview(albums, firstAlbum));
+  const [first] = useState(() => firstSong(albums, firstAlbum));
   const [song, setSong] = useState(first);
   const [status, setStatus] = useState<Status>("paused");
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(START_VOLUME);
 
-  // Get the first clip ready so its length shows. Later clips are loaded in
+  // Get the first song ready so its length shows. Later songs are loaded in
   // play(), because Safari only allows sound that starts during the click.
   useEffect(() => {
     const element = audio.current;
     if (!element || !first || element.hasAttribute("src")) return;
     element.volume = START_VOLUME / 100;
-    element.src = albums[first.albumIndex].tracks[first.trackIndex].preview!;
+    element.src = albums[first.albumIndex].tracks[first.trackIndex].audio!;
   }, [albums, first]);
 
   // Next.js hides these pages instead of removing them when you leave. Audio
@@ -100,14 +100,14 @@ export function PlayerProvider({
   const play = useCallback(
     (albumIndex: number, trackIndex: number) => {
       const element = audio.current;
-      const preview = albums[albumIndex].tracks[trackIndex].preview;
-      if (!element || !preview) return;
+      const src = albums[albumIndex].tracks[trackIndex].audio;
+      if (!element || !src) return;
       setSong({ albumIndex, trackIndex });
       setElapsed(0);
-      if (element.getAttribute("src") === preview) element.currentTime = 0;
+      if (element.getAttribute("src") === src) element.currentTime = 0;
       else {
         setDuration(0);
-        element.src = preview;
+        element.src = src;
       }
       start(element);
     },
@@ -123,7 +123,7 @@ export function PlayerProvider({
     else element.pause();
   }, [start]);
 
-  // Previous and next move between this album's songs that have previews.
+  // Previous and next move between this album's songs that can be played.
   const playable = useMemo(
     () => (song ? playableTracks(albums[song.albumIndex]) : []),
     [albums, song],

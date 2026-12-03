@@ -205,9 +205,9 @@ export const openApiDocument = {
         },
       ],
       post: {
-        ...operation("Admin", "Upload a cover, portrait or preview clip", {
+        ...operation("Admin", "Upload a cover, portrait or song", {
           description:
-            "Images can be JPEG, PNG or WebP. Previews must be MP3s of up to 30 seconds. Add the `path` you get back to an album, or it won't be used.",
+            "Images can be JPEG, PNG or WebP, up to 20 MB. Songs (`audio`) must be MP3s, up to 50 MB. Add the `path` you get back to an album, or it won't be used.",
           returns: "Upload",
           status: 201,
           errors: [413, 415, 422],

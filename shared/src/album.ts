@@ -82,8 +82,8 @@ export const trackSchema = z.strictObject({
   id: z.string().min(1).max(100),
   /** As released. Can be empty in a draft. */
   title: text,
-  /** Path to a preview clip of up to 30 seconds. */
-  preview: filePath.nullable().default(null),
+  /** Path to the song's MP3. */
+  audio: filePath.nullable().default(null),
 });
 
 const albumFields = z.strictObject({
@@ -104,8 +104,8 @@ const albumFields = z.strictObject({
   mvUrl: linkTo("www.youtube.com", "youtube.com", "youtu.be")
     .nullable()
     .default(null),
-  /** The song the album's Preview button plays. */
-  mainPreviewTrackId: z.string().min(1).max(100).nullable().default(null),
+  /** The song the album's Play song button plays. */
+  mainTrackId: z.string().min(1).max(100).nullable().default(null),
   tracks: z.array(trackSchema).max(100).default([]),
 });
 
@@ -145,12 +145,12 @@ export const publishableAlbumSchema = albumDraftSchema.superRefine(
       if (!track.title) need(["tracks", index, "title"], "Add a song title");
     });
     if (
-      album.mainPreviewTrackId &&
+      album.mainTrackId &&
       !album.tracks.some(
-        (track) => track.id === album.mainPreviewTrackId && track.preview,
+        (track) => track.id === album.mainTrackId && track.audio,
       )
     )
-      need(["mainPreviewTrackId"], "Choose a song that has a preview clip");
+      need(["mainTrackId"], "Choose a song that has an MP3");
   },
 );
 

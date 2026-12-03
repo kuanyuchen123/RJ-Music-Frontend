@@ -1,16 +1,12 @@
 import { randomUUID } from "node:crypto";
 import type { UploadKind, UploadResult } from "@rj-music/shared";
-import { parseBuffer } from "music-metadata";
 import sharp, { type OutputInfo } from "sharp";
 import { AppError } from "../errors";
+import { findMp3Audio } from "./mp3";
 import { mediaType, type MediaStore } from "./store";
 
-export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
-const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
 const MAX_IMAGE_PIXELS = 50_000_000;
 const MAX_IMAGE_SIDE = 3000;
-// MP3 encoders add a little silence, so a 30-second clip runs slightly over.
-const MAX_SECONDS = 30.5;
 
 const imageRules = {
   cover: { width: 1, height: 1, shape: "square", best: [1500, 1500] },
@@ -20,22 +16,31 @@ const imageRules = {
 const invalid = (message: string) =>
   new AppError(422, "invalid_file", message);
 
-/** Checks uploads by their contents. File names and types can be faked. */
+/**
+ * Checks uploads by their contents. File names and types can be faked. The size
+ * is limited in app.ts, before the file is read.
+ */
 export class MediaService {
   constructor(private readonly store: MediaStore) {}
 
   upload(kind: UploadKind, data: Uint8Array): Promise<UploadResult> {
     if (data.byteLength === 0) throw invalid("The file is empty.");
-    return kind === "preview"
-      ? this.savePreview(data)
+    return kind === "audio"
+      ? this.saveAudio(data)
       : this.saveImage(kind, data);
   }
 
-  async read(name: string) {
+  async find(name: string) {
     const type = mediaType(name);
-    const data = type ? await this.store.read(name) : null;
-    if (!type || !data) throw new AppError(404, "not_found", "File not found.");
-    return { type, data };
+    const size = type ? await this.store.size(name) : null;
+    if (!type || size === null)
+      throw new AppError(404, "not_found", "File not found.");
+    return { type, size };
+  }
+
+  /** Reads part of a file as it's needed. `end` is included. */
+  read(name: string, start: number, end: number) {
+    return this.store.read(name, start, end);
   }
 
   /**
@@ -100,32 +105,14 @@ export class MediaService {
     return { path: `/media/${name}`, warnings };
   }
 
-  private async savePreview(data: Uint8Array): Promise<UploadResult> {
-    if (data.byteLength > MAX_AUDIO_BYTES)
-      throw invalid("Previews must be under 3 MB.");
-
-    let codec: string | undefined;
-    let seconds: number | undefined;
-    try {
-      const { format } = await parseBuffer(
-        data,
-        { mimeType: "audio/mpeg" },
-        { duration: true, skipCovers: true },
-      );
-      codec = format.codec;
-      seconds = format.duration;
-    } catch {
-      // Handled below, the same as any other file that isn't an MP3.
-    }
-    if (!codec || !/layer 3/i.test(codec) || !seconds)
-      throw invalid("Use an MP3 file.");
-    if (seconds > MAX_SECONDS)
-      throw invalid(
-        `Previews can be up to 30 seconds. This one is ${Math.round(seconds)} seconds.`,
-      );
+  private async saveAudio(data: Uint8Array): Promise<UploadResult> {
+    // Like images, only what's needed is kept. This drops hidden details and
+    // anything else added before or after the audio.
+    const audio = findMp3Audio(data);
+    if (!audio) throw invalid("Use an MP3 file.");
 
     const name = `audio/${randomUUID()}.mp3`;
-    await this.store.save(name, data);
+    await this.store.save(name, audio);
     return { path: `/media/${name}`, warnings: [] };
   }
 }

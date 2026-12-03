@@ -29,6 +29,15 @@ const migrations = [
      key TEXT PRIMARY KEY,
      value TEXT NOT NULL
    ) STRICT;`,
+  // Songs can now be full length, so "preview" became "audio". Quotes inside
+  // text are saved as \", so this can't change a title. Null stays null.
+  `UPDATE albums SET
+     draft = replace(replace(draft,
+       '"preview":', '"audio":'),
+       '"mainPreviewTrackId":', '"mainTrackId":'),
+     published = replace(replace(published,
+       '"preview":', '"audio":'),
+       '"mainPreviewTrackId":', '"mainTrackId":');`,
 ];
 
 type Row = {

@@ -22,17 +22,27 @@ export async function GET(
     return new Response("Not found", { status: 404 });
 
   const range = request.headers.get("range");
+  // Only limits how long the API takes to answer. A song can keep loading for
+  // as long as it's playing, but stops when the visitor leaves.
+  const timeout = new AbortController();
+  const timer = setTimeout(() => timeout.abort(), TIMEOUT_MS);
   let response: Response;
   try {
     response = await fetch(new URL(`/media/${folder}/${file}`, apiUrl), {
+      // HEAD requests come here too, and don't need the file.
+      method: request.method,
       headers: range ? { range } : {},
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.any([request.signal, timeout.signal]),
     });
   } catch (error) {
-    console.error("Couldn't load an uploaded file from the API.", error);
+    // Browsers often cancel requests, such as when skipping through a song.
+    if (!request.signal.aborted)
+      console.error("Couldn't load an uploaded file from the API.", error);
     return new Response("Unavailable", { status: 502 });
+  } finally {
+    clearTimeout(timer);
   }
   if (!response.ok)
     return new Response(response.status === 416 ? null : "Not found", {

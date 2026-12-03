@@ -9,8 +9,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { formatTime } from "@/lib/format-time";
 import { firstValue } from "@/lib/slider";
 
-/** Plays an uploaded preview. Give it a new key when the file changes. */
-export function PreviewPlayer({ src, label }: { src: string; label: string }) {
+/** Plays an uploaded song. Give it a new key when the file changes. */
+export function SongPlayer({ src, label }: { src: string; label: string }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [waiting, setWaiting] = useState(false);
@@ -52,7 +52,7 @@ export function PreviewPlayer({ src, label }: { src: string; label: string }) {
           onError={() => setFailed(true)}
           onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
           onLoadedMetadata={(event) =>
-            // A 30-second clip can be slightly under, such as 29.98.
+            // MP3s are rarely an exact number of seconds.
             setLength(Math.round(event.currentTarget.duration))
           }
         />
@@ -84,7 +84,7 @@ export function PreviewPlayer({ src, label }: { src: string; label: string }) {
           {formatTime(time)} / {formatTime(length)}
         </span>
       </div>
-      <FieldError>{failed && "This preview couldn't be played."}</FieldError>
+      <FieldError>{failed && "This song couldn't be played."}</FieldError>
     </>
   );
 }

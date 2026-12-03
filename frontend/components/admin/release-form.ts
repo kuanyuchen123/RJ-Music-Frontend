@@ -19,7 +19,7 @@ export type ReleaseForm = {
   portrait: string | null;
   youtubeMusicUrl: string;
   mvUrl: string;
-  mainPreviewTrackId: string | null;
+  mainTrackId: string | null;
   tracks: Track[];
 };
 
@@ -34,14 +34,14 @@ export const emptyForm: ReleaseForm = {
   portrait: null,
   youtubeMusicUrl: "",
   mvUrl: "",
-  mainPreviewTrackId: null,
+  mainTrackId: null,
   tracks: [],
 };
 
 export const newTrack = (title = ""): Track => ({
   id: crypto.randomUUID(),
   title,
-  preview: null,
+  audio: null,
 });
 
 export function toForm(album: AlbumDraft): ReleaseForm {
@@ -56,7 +56,7 @@ export function toForm(album: AlbumDraft): ReleaseForm {
     portrait: album.portrait,
     youtubeMusicUrl: album.youtubeMusicUrl ?? "",
     mvUrl: album.mvUrl ?? "",
-    mainPreviewTrackId: album.mainPreviewTrackId,
+    mainTrackId: album.mainTrackId,
     tracks: album.tracks,
   };
 }
@@ -74,9 +74,9 @@ export function checkForm(
   const optional = (value: string) => value.trim() || null;
   const genreEn = form.genreEn.trim();
   const genreZh = form.genreZh.trim();
-  // If the main preview lost its clip or was removed, go back to the default.
-  const hasMainPreview = form.tracks.some(
-    (track) => track.id === form.mainPreviewTrackId && track.preview,
+  // If the main song lost its MP3 or was removed, go back to the default.
+  const hasMainSong = form.tracks.some(
+    (track) => track.id === form.mainTrackId && track.audio,
   );
 
   const schema = goal === "publish" ? publishableAlbumSchema : albumDraftSchema;
@@ -90,7 +90,7 @@ export function checkForm(
     portrait: form.portrait,
     youtubeMusicUrl: optional(form.youtubeMusicUrl),
     mvUrl: optional(form.mvUrl),
-    mainPreviewTrackId: hasMainPreview ? form.mainPreviewTrackId : null,
+    mainTrackId: hasMainSong ? form.mainTrackId : null,
     tracks: form.tracks,
   });
   const issues: Issue[] = (result.error?.issues ?? []).map(

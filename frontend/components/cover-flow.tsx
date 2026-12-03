@@ -132,9 +132,9 @@ export function CoverFlow({
         const isActive = index === active;
         const isFlipped = isActive && flipped;
         // With one song there's no list to show, so the cover plays it instead,
-        // if it has a preview.
+        // if it has an MP3.
         const hasSongList = album.tracks.length > 1;
-        const canPlay = !hasSongList && album.tracks[0].preview !== null;
+        const canPlay = !hasSongList && album.tracks[0].audio !== null;
         const doesNothing = isActive && !hasSongList && !canPlay;
         const loading = distance <= LOADED_EACH_SIDE ? "eager" : "lazy";
         return (
@@ -202,7 +202,7 @@ export function CoverFlow({
                   <ol className="no-scrollbar scroll-fade-y">
                     {album.tracks.map((track, trackIndex) => (
                       <li key={track.id}>
-                        {track.preview ? (
+                        {track.audio ? (
                           <button
                             type="button"
                             className="song"

@@ -1,6 +1,6 @@
 {
   "site": {
-    "description": "Browse RJ's albums, preview the songs and meet the characters."
+    "description": "Browse RJ's albums, listen to the songs and meet the characters."
   },
   "nav": {
     "label": "Main",
@@ -32,12 +32,12 @@
     "browseSingles": "Browse singles",
     "single": "Single",
     "singleSummary": "{genre}, single",
-    "playSong": "Play a preview of {title}",
+    "playSong": "Play {title}",
     "browseAlbums": "Browse albums",
     "selectedAlbum": "Selected album",
     "summary": "{genre}, {count} songs",
     "songCount": "{count} songs",
-    "preview": "Preview",
+    "playMainSong": "Play song",
     "watchMv": "Watch MV",
     "character": "Character",
     "showSongs": "Show songs on {title}",
@@ -50,13 +50,13 @@
   },
   "player": {
     "label": "Music player",
-    "position": "Preview position",
+    "position": "Song position",
     "positionValue": "{time} of {total}",
     "previous": "Previous song",
-    "play": "Play preview",
-    "pause": "Pause preview",
-    "loading": "Loading preview",
-    "failed": "This preview couldn't be played",
+    "play": "Play",
+    "pause": "Pause",
+    "loading": "Loading song",
+    "failed": "This song couldn't be played",
     "next": "Next song",
     "volume": "Volume"
   },

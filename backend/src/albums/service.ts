@@ -25,7 +25,7 @@ function filesIn({ draft, published }: AlbumRecord) {
       ? [
           version.cover,
           version.portrait,
-          ...version.tracks.map((track) => track.preview),
+          ...version.tracks.map((track) => track.audio),
         ].filter((path) => path !== null)
       : [],
   );

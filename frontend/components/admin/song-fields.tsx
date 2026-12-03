@@ -1,7 +1,8 @@
 "use client";
 
-import type { Track } from "@rj-music/shared";
+import { maxUploadMegabytes, type Track } from "@rj-music/shared";
 import { PlusIcon, Trash2Icon } from "lucide-react";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { FileField } from "@/components/admin/file-field";
 import { newTrack } from "@/components/admin/release-form";
 import {
@@ -28,28 +29,32 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useConfirm } from "@/hooks/use-confirm";
 
 export function SongFields({
   formId,
   tracks,
-  mainPreviewTrackId,
+  mainTrackId,
   errorFor,
   onChange,
-  onPreview,
-  onMainPreview,
+  onAudio,
+  onMainSong,
 }: {
   formId: string;
   tracks: Track[];
-  mainPreviewTrackId: string | null;
+  mainTrackId: string | null;
   errorFor: (path: string) => string | undefined;
   onChange: (tracks: Track[]) => void;
   /**
    * Separate from onChange because an upload can finish after other songs have
    * changed, so it mustn't bring back an old list.
    */
-  onPreview: (trackId: string, preview: string | null) => void;
-  onMainPreview: (trackId: string) => void;
+  onAudio: (trackId: string, audio: string | null) => void;
+  onMainSong: (trackId: string) => void;
 }) {
+  // Keeps the name too, as the song is gone while the dialog fades out.
+  const deleting = useConfirm<{ id: string; name: string }>();
+
   const update = (index: number, changes: Partial<Track>) =>
     onChange(
       tracks.map((track, i) => (i === index ? { ...track, ...changes } : track)),
@@ -67,19 +72,20 @@ export function SongFields({
     const index = tracks.findIndex((track) => track.id === id);
     return tracks[index]?.title || `song ${index + 1}`;
   };
-  const withPreview = tracks
-    .filter((track) => track.preview)
+  const withAudio = tracks
+    .filter((track) => track.audio)
     .map(({ id }) => ({ value: id, label: nameOf(id) }));
-  // If none is chosen, the first song with a preview is used.
-  const mainPreview =
-    withPreview.find(({ value }) => value === mainPreviewTrackId) ??
-    withPreview[0];
+  // If none is chosen, the first song with an MP3 is used.
+  const mainSong =
+    withAudio.find(({ value }) => value === mainTrackId) ??
+    withAudio[0];
 
   return (
     <FieldSet>
       <FieldLegend>Songs</FieldLegend>
       <FieldDescription>
-        Previews are optional. They must be MP3s of up to 30 seconds.
+        MP3s are optional, up to {maxUploadMegabytes.audio} MB each. Visitors can
+        play the full song, and could save a copy.
       </FieldDescription>
       <FieldError>{errorFor("tracks")}</FieldError>
 
@@ -122,9 +128,9 @@ export function SongFields({
                     variant="ghost"
                     size="icon-touch"
                     onClick={() =>
-                      onChange(tracks.filter(({ id }) => id !== track.id))
+                      deleting.ask({ id: track.id, name: nameOf(track.id) })
                     }
-                    aria-label={`Remove song ${number}`}
+                    aria-label={`Delete song ${number}`}
                   >
                     <Trash2Icon />
                   </Button>
@@ -140,17 +146,30 @@ export function SongFields({
 
               <FileField
                 formId={formId}
-                id={`preview-${track.id}`}
-                kind="preview"
-                label={`preview for song ${number}`}
-                value={track.preview}
-                error={errorFor(`tracks.${index}.preview`)}
-                onChange={(preview) => onPreview(track.id, preview)}
+                id={`audio-${track.id}`}
+                kind="audio"
+                label={`MP3 for song ${number}`}
+                value={track.audio}
+                error={errorFor(`tracks.${index}.audio`)}
+                onChange={(audio) => onAudio(track.id, audio)}
               />
             </SortableItem>
           );
         }}
       </SortableList>
+
+      <ConfirmDialog
+        key={deleting.visit}
+        open={deleting.open}
+        title={`Delete ${deleting.item?.name}?`}
+        description="This removes the song and its MP3, if it has one, from this release. You'll still need to save your changes."
+        action="Delete song"
+        onClose={deleting.close}
+        onConfirm={() => {
+          onChange(tracks.filter(({ id }) => id !== deleting.item?.id));
+          deleting.close();
+        }}
+      />
 
       <Button
         variant="outline"
@@ -162,28 +181,28 @@ export function SongFields({
         Add song
       </Button>
 
-      {mainPreview && (
+      {mainSong && (
         <Field
-          data-invalid={errorFor("mainPreviewTrackId") ? true : undefined}
+          data-invalid={errorFor("mainTrackId") ? true : undefined}
         >
-          <FieldLabel id="main-preview-label" htmlFor="main-preview">
-            Main preview
+          <FieldLabel id="main-song-label" htmlFor="main-song">
+            Main song
           </FieldLabel>
           <Select
-            items={withPreview}
-            value={mainPreview.value}
-            onValueChange={(id) => id && onMainPreview(id)}
+            items={withAudio}
+            value={mainSong.value}
+            onValueChange={(id) => id && onMainSong(id)}
           >
             <SelectTrigger
-              id="main-preview"
+              id="main-song"
               size="touch"
-              aria-labelledby="main-preview-label main-preview"
+              aria-labelledby="main-song-label main-song"
             >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                {withPreview.map(({ value, label }) => (
+                {withAudio.map(({ value, label }) => (
                   <SelectItem
                     key={value}
                     value={value}
@@ -196,9 +215,9 @@ export function SongFields({
             </SelectContent>
           </Select>
           <FieldDescription>
-            The song for this release&apos;s Preview button.
+            The song for this release&apos;s Play song button.
           </FieldDescription>
-          <FieldError>{errorFor("mainPreviewTrackId")}</FieldError>
+          <FieldError>{errorFor("mainTrackId")}</FieldError>
         </Field>
       )}
     </FieldSet>

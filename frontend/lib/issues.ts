@@ -11,7 +11,7 @@ const names: Record<string, string> = {
   portrait: "Portrait",
   youtubeMusicUrl: "YouTube Music link",
   mvUrl: "MV link",
-  mainPreviewTrackId: "Main preview",
+  mainTrackId: "Main song",
   tracks: "Songs",
 };
 

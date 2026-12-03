@@ -12,7 +12,7 @@ from the main folder.
 | `i18n/dictionaries/` | All the website's text. New text needs both languages |
 | `lib/catalog.ts` | Loads the published releases on the server |
 | `components/catalog-loader.tsx` | Passes them to `useQuery`, which tries again if the server couldn't load them |
-| `components/player-provider.tsx` | Plays the preview clips. `lib/previews.ts` decides which songs can play |
+| `components/player-provider.tsx` | Plays the songs. `lib/songs.ts` decides which songs can play |
 | `components/mv-dialog.tsx` | Plays a release's YouTube video. YouTube isn't contacted until it's opened |
 | `lib/admin-queries.ts` | Every admin query and change, except uploads, which are in `components/admin/file-field.tsx` |
 | `lib/admin-toast.ts` | Shows how a change went |

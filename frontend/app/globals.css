@@ -510,7 +510,7 @@
     transition: color 150ms;
   }
 
-  /* Shows which songs have a preview. */
+  /* Shows which songs can be played. */
   .cover-back .song svg {
     flex: none;
     width: 12px;
@@ -668,7 +668,7 @@
     }
 
     /* The first button gets its own row, and the rest share the next one. Some
-       releases don't have a preview, MV or character. */
+       releases don't have a song to play, MV or character. */
     .actions:has(> :nth-child(3)) {
       grid-template-columns: repeat(2, 1fr);
     }

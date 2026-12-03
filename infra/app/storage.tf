@@ -25,7 +25,7 @@ resource "aws_dynamodb_table" "albums" {
 }
 
 # --- Files -------------------------------------------------------------------
-# media:   checked images and previews. Visitors get them through CloudFront.
+# media:   checked images and songs. Visitors get them through CloudFront.
 # uploads: files that haven't been checked yet. Never public.
 
 resource "aws_s3_bucket" "files" {

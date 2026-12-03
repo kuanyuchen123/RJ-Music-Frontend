@@ -3,11 +3,13 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { youtubeVideoId } from "@rj-music/shared";
+import { DatabaseSync } from "node:sqlite";
+import { maxUploadMegabytes, youtubeVideoId } from "@rj-music/shared";
 import sharp from "sharp";
 import { AlbumService } from "../src/albums/service";
 import { SqliteAlbumRepository } from "../src/albums/sqlite-repository";
 import { createApp } from "../src/app";
+import { findMp3Audio } from "../src/media/mp3";
 import { MediaService } from "../src/media/service";
 import { LocalMediaStore } from "../src/media/store";
 import { openApiDocument } from "../src/openapi";
@@ -19,7 +21,7 @@ const complete = {
   youtubeMusicUrl: "https://music.youtube.com/playlist?list=abc",
   tracks: [
     { id: "one", title: "Song One" },
-    { id: "two", title: "Song Two", preview: "/previews/two.mp3" },
+    { id: "two", title: "Song Two", audio: "/songs/two.mp3" },
   ],
 };
 
@@ -114,14 +116,14 @@ test("publishing lists everything that's missing", async (t) => {
   assert.deepEqual(paths(second.body), ["tracks.0.title"]);
 });
 
-test("the main preview must be a song with a clip", async (t) => {
+test("the main song must have an MP3", async (t) => {
   const { create, act } = setUp(t);
   for (const [id, status] of [
     ["one", 422],
     ["unknown", 422],
     ["two", 200],
   ] as const) {
-    const album = await create({ ...complete, mainPreviewTrackId: id });
+    const album = await create({ ...complete, mainTrackId: id });
     const result = await act(album.id, "publish", album.revision);
     assert.equal(result.status, status, id);
   }
@@ -216,7 +218,7 @@ test("edits stay private until they're published", async (t) => {
       "cover",
       "genre",
       "id",
-      "mainPreviewTrackId",
+      "mainTrackId",
       "mvUrl",
       "portrait",
       "releaseDate",
@@ -468,24 +470,29 @@ test("images are checked, cleaned and can be used in an album", async (t) => {
   assert.deepEqual((await upload("portrait", portrait)).body.warnings, []);
 });
 
-test("previews must be MP3s of up to 30 seconds", async (t) => {
+test("full songs can be uploaded and played in parts", async (t) => {
   const { app } = setUp(t);
   const upload = uploader(app);
-  const clip = silentMp3(30);
-  const good = await upload("preview", clip);
+  // Over 3 MB, and longer than the old 30-second limit.
+  const clip = silentMp3(250);
+  assert.ok(clip.length > 3 * 1024 * 1024);
+  const good = await upload("audio", clip);
   assert.equal(good.status, 201, JSON.stringify(good.body));
   assert.match(good.body.path, /^\/media\/audio\/[0-9a-f-]{36}\.mp3$/);
-
-  const long = await upload("preview", silentMp3(45));
-  assert.equal(long.status, 422);
-  assert.match(long.body.error.message, /45 seconds/);
-  assert.equal((await upload("preview", silentMp3(250))).status, 422);
 
   const get = (range?: string) =>
     app.request(`http://localhost${good.body.path}`, {
       headers: range ? { range } : {},
     });
-  assert.equal((await get()).status, 200);
+  const whole = await get();
+  assert.equal(whole.status, 200);
+  assert.equal(whole.headers.get("content-length"), String(clip.length));
+  assert.ok(Buffer.from(await whole.arrayBuffer()).equals(clip));
+  const head = await app.request(`http://localhost${good.body.path}`, {
+    method: "HEAD",
+  });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get("content-length"), String(clip.length));
   for (const [range, length, content] of [
     ["bytes=0-99", 100, `bytes 0-99/${clip.length}`],
     [
@@ -502,9 +509,57 @@ test("previews must be MP3s of up to 30 seconds", async (t) => {
     const part = await get(range);
     assert.equal(part.status, 206, range);
     assert.equal(part.headers.get("content-range"), content);
-    assert.equal((await part.arrayBuffer()).byteLength, length);
+    assert.equal(part.headers.get("content-length"), String(length));
+    const from = Number(/\d+/.exec(content)![0]);
+    assert.ok(
+      Buffer.from(await part.arrayBuffer()).equals(
+        clip.subarray(from, from + length),
+      ),
+    );
   }
   assert.equal((await get("bytes=99999999-")).status, 416);
+});
+
+test("only a song's audio is saved", async (t) => {
+  const { app } = setUp(t);
+  const upload = uploader(app);
+  const clip = silentMp3(5);
+  const secret = Buffer.from("<script>PRIVATE-DETAIL</script>");
+  const size = Buffer.from([0, 0, 0, secret.length]);
+  const tag = Buffer.concat([Buffer.from("ID3\x04\0\0"), size, secret]);
+  const endTag = Buffer.alloc(128);
+  endTag.write("TAGPRIVATE-DETAIL");
+
+  const song = await upload("audio", Buffer.concat([tag, tag, clip, endTag]));
+  assert.equal(song.status, 201, JSON.stringify(song.body));
+  const saved = await app.request(`http://localhost${song.body.path}`);
+  assert.ok(Buffer.from(await saved.arrayBuffer()).equals(clip));
+});
+
+test("every kind of MP3 is recognised", () => {
+  for (const [header, length] of [
+    [[0xff, 0xfb, 0x90, 0xc0], 417], // MPEG-1, 128 kbps, 44.1 kHz
+    [[0xff, 0xfb, 0x92, 0xc0], 418], // The same with padding
+    [[0xff, 0xfa, 0xe4, 0x00], 960], // MPEG-1, 320 kbps, 48 kHz, with CRC
+    [[0xff, 0xf3, 0x80, 0xc0], 208], // MPEG-2, 64 kbps, 22.05 kHz
+    [[0xff, 0xe3, 0x80, 0xc0], 417], // MPEG-2.5, 64 kbps, 11.025 kHz
+  ] as const) {
+    const frame = Buffer.alloc(length);
+    frame.set(header);
+    const song = Buffer.concat(Array(20).fill(frame));
+    assert.equal(findMp3Audio(song)?.length, song.length, String(header));
+  }
+});
+
+test("files made to slow down the MP3 check are handled quickly", () => {
+  const size = maxUploadMegabytes.audio * 1024 * 1024;
+  const started = Date.now();
+  for (const pattern of [[0xff], [0xff, 0xfb], [0x49, 0x44, 0x33, 4, 0, 0, 0]]) {
+    const file = Buffer.alloc(size, Buffer.from(pattern));
+    assert.equal(findMp3Audio(file), null);
+  }
+  // Usually well under 2 seconds. The old parser took minutes for each one.
+  assert.ok(Date.now() - started < 15_000);
 });
 
 test("deleting forever removes files that nothing else uses", async (t) => {
@@ -519,12 +574,12 @@ test("deleting forever removes files that nothing else uses", async (t) => {
   const oldCover = await add("cover");
   const newCover = await add("cover");
   const portrait = await add("portrait");
-  const preview = await add("preview", silentMp3(5));
+  const audio = await add("audio", silentMp3(5));
   const album = {
     ...complete,
     cover: oldCover,
     portrait,
-    tracks: [{ id: "one", title: "Song", preview }],
+    tracks: [{ id: "one", title: "Song", audio }],
   };
 
   // The published version still has the old cover, and the draft has a new one.
@@ -539,11 +594,11 @@ test("deleting forever removes files that nothing else uses", async (t) => {
   await act(other.id, "delete", 1);
 
   await act(id, "delete", 3);
-  for (const path of [oldCover, newCover, portrait, preview])
+  for (const path of [oldCover, newCover, portrait, audio])
     assert.ok(await exists(path), "the bin keeps every file");
 
   assert.equal((await act(id, "delete-forever", 4)).status, 200);
-  for (const path of [oldCover, newCover, preview])
+  for (const path of [oldCover, newCover, audio])
     assert.ok(!(await exists(path)), "unused files are deleted");
   assert.ok(await exists(portrait), "the other album still needs this");
 
@@ -563,12 +618,40 @@ test("unsafe and fake uploads are refused", async (t) => {
 
   for (const file of [svg, gif, text, silentMp3(5), image.subarray(0, 60)])
     assert.equal((await upload("cover", file)).status, 422);
-  for (const file of [image, text, Buffer.alloc(0)])
-    assert.equal((await upload("preview", file)).status, 422);
+  // A few real frames in front of something else, and too few frames.
+  const disguised = Buffer.concat([silentMp3(1), Buffer.alloc(100_000)]);
+  // A tag that claims to be much bigger than the file.
+  const badTag = Buffer.from("ID3\x04\0\0\x7f\x7f\x7f\x7f");
+  const wav = Buffer.concat([Buffer.from("RIFF\0\0\0\0WAVE"), Buffer.alloc(9999)]);
+  for (const file of [
+    image,
+    text,
+    wav,
+    disguised,
+    silentMp3(0.1),
+    badTag,
+    Buffer.from("ID3"),
+    Buffer.alloc(0),
+  ])
+    assert.equal((await upload("audio", file)).status, 422);
   assert.equal((await upload("video", image)).status, 422);
   assert.equal((await upload("cover", image, "image/png")).status, 415);
   const large = Buffer.alloc(20 * 1024 * 1024 + 1);
   assert.equal((await upload("cover", large)).status, 413);
+  const largeSong = Buffer.alloc(50 * 1024 * 1024 + 1);
+  assert.equal((await upload("audio", largeSong)).status, 413);
+  // The size is also counted when it isn't given up front.
+  const unknownSize = await app.request(
+    "http://localhost/admin/uploads/audio",
+    {
+      method: "POST",
+      headers: { "content-type": "application/octet-stream" },
+      body: new Blob([largeSong]).stream(),
+      duplex: "half",
+    } as RequestInit,
+  );
+  assert.equal(unknownSize.status, 413);
+  assert.equal(unknownSize.headers.get("connection"), "close");
 
   for (const path of [
     "images/nope.webp",
@@ -629,6 +712,41 @@ test("Swagger only serves its own files, and only locally", async (t) => {
     const response = await get(path, { origin: "https://example.com" });
     assert.equal(response.status, 403, path);
   }
+});
+
+test("songs saved as previews are kept when the database is upgraded", async (t) => {
+  const file = join(temporaryFolder(t), "test.sqlite");
+  const title = 'A "preview": of "mainPreviewTrackId":';
+  const old = {
+    title,
+    mainPreviewTrackId: "one",
+    tracks: [{ id: "one", title, preview: "/media/one.mp3" }],
+  };
+  const upgraded = {
+    title,
+    mainTrackId: "one",
+    tracks: [{ id: "one", title, audio: "/media/one.mp3" }],
+  };
+
+  // Put a new database back to how it was before the upgrade.
+  new SqliteAlbumRepository(file).close();
+  const db = new DatabaseSync(file);
+  const insert = db.prepare(
+    "INSERT INTO albums VALUES (?, NULL, 'draft', 1, ?, ?, '', '', NULL, NULL)",
+  );
+  insert.run("both", JSON.stringify(old), JSON.stringify(old));
+  insert.run("draft", JSON.stringify(old), null);
+  db.exec("PRAGMA user_version = 1");
+  db.close();
+
+  const repository = new SqliteAlbumRepository(file);
+  const both = await repository.get("both");
+  const draft = await repository.get("draft");
+  repository.close();
+  assert.deepEqual(both?.draft, upgraded);
+  assert.deepEqual(both?.published, upgraded);
+  assert.deepEqual(draft?.draft, upgraded);
+  assert.equal(draft?.published, null);
 });
 
 test("albums are still there after a restart", async (t) => {

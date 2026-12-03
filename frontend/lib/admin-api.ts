@@ -1,9 +1,10 @@
-import type {
-  AdminAlbum,
-  AlbumDraft,
-  Layout,
-  UploadKind,
-  UploadResult,
+import {
+  maxUploadMegabytes,
+  type AdminAlbum,
+  type AlbumDraft,
+  type Layout,
+  type UploadKind,
+  type UploadResult,
 } from "@rj-music/shared";
 
 export type Issue = { path: string; message: string };
@@ -77,10 +78,15 @@ export const adminApi = {
     send<AdminAlbum>("POST", `albums/${id}/delete-forever`, { revision }),
   getLayout: () => request<Layout>("layout"),
   saveLayout: (layout: Layout) => send<Layout>("PUT", "layout", layout),
-  upload: (kind: UploadKind, file: File) =>
-    request<UploadResult>(`uploads/${kind}`, {
+  upload: async (kind: UploadKind, file: File) => {
+    // Saves uploading a file that's too big. The API checks this too.
+    const limit = maxUploadMegabytes[kind];
+    if (file.size > limit * 1024 * 1024)
+      throw new AdminApiError(`The limit is ${limit} MB.`, "too_large");
+    return request<UploadResult>(`uploads/${kind}`, {
       method: "POST",
       headers: { "content-type": "application/octet-stream" },
       body: file,
-    }),
+    });
+  },
 };

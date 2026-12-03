@@ -105,12 +105,14 @@ export function DatePicker({
         <CalendarIcon data-icon="inline-start" />
         {selected ? format(selected, "d MMMM yyyy") : "Choose a date"}
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-auto">
+      {/* Matches the width of the field. */}
+      <PopoverContent align="start" className="w-(--anchor-width)">
         <Calendar
           mode="single"
           autoFocus
           captionLayout="dropdown"
-          className="p-0 [--cell-size:--spacing(10)]"
+          // Days stretch or shrink to fit the row but keep their height.
+          className="w-full p-0 [--cell-size:--spacing(10)] **:data-day:aspect-auto **:data-day:h-(--cell-size) **:data-day:min-w-0"
           startMonth={new Date(2000, 0)}
           endMonth={new Date(new Date().getFullYear() + 5, 11)}
           defaultMonth={selected}

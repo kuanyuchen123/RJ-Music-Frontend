@@ -67,7 +67,7 @@ server makes them, not the browser.
 | `POST /admin/albums/:id/delete` | Moves an album to the bin |
 | `POST /admin/albums/:id/restore` | Takes an album out of the bin, but keeps it private |
 | `POST /admin/albums/:id/delete-forever` | Permanently deletes an album in the bin, and its uploads |
-| `POST /admin/uploads/:kind` | Uploads a `cover`, `portrait` or `preview` |
+| `POST /admin/uploads/:kind` | Uploads a `cover`, `portrait` or song (`audio`) |
 | `GET /media/:folder/:file` | Gets an uploaded file |
 | `GET /admin/bin` | Albums in the bin |
 | `GET /admin/layout` | The album order and the album shown first |
@@ -78,10 +78,13 @@ server makes them, not the browser.
   you'll get a `revision_conflict` error instead of overwriting the newer work.
 - **Saving:** `PUT` replaces the whole draft, so send every field you want to
   keep. Anything you leave out is cleared.
-- **Uploads:** send the file itself as `application/octet-stream`, up to 20 MB.
-  Images can be JPEG, PNG or WebP, and are saved as new WebP files without hidden
-  details. Previews must be MP3s of up to 30 seconds and 3 MB. Add the `path` you
-  get back to an album.
+- **Uploads:** send the file itself as `application/octet-stream`, then add the
+  `path` you get back to an album. The API checks what's in the file, not its name
+  or type. Size limits are in `../shared/src/upload.ts`.
+  - **Images:** JPEG, PNG or WebP, up to 20 MB. They're saved as new WebP files
+    without hidden details.
+  - **Songs:** MP3, up to 50 MB and any length. Only the audio is saved, so tags
+    such as the title, artist and embedded cover are removed. Keep your originals.
 - **Deleting forever:** this can't be undone. It also deletes the files in the
   album's draft and published version, unless another album uses them, even one
   in the bin. Files that were replaced earlier or never used aren't deleted.
@@ -100,6 +103,7 @@ server makes them, not the browser.
 | `src/albums/repository.ts` | What the API needs from any database |
 | `src/albums/sqlite-repository.ts` | The only file that uses SQLite |
 | `src/media/service.ts` | Checks and converts uploads |
+| `src/media/mp3.ts` | Checks that a file is an MP3 and finds its audio |
 | `src/media/store.ts` | Where uploads are saved. S3 would need its own version |
 | `src/local-only.ts` | Blocks other websites. Keep it until there's a login |
 | `src/seed.ts` | Adds the albums in `seed/demo-albums.json` to an empty database |
